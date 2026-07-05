@@ -3,6 +3,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+#if UNITY_IOS && !UNITY_EDITOR
+using UnityEngine.InputSystem.iOS.Extensions;
+#endif
 
 namespace Unity.FPS.UI
 {
@@ -15,8 +18,13 @@ namespace Unity.FPS.UI
         
         void Start()
         {
+#if UNITY_IOS && !UNITY_EDITOR
+            iOSCursor.lockState = CursorLockMode.None;
+            iOSCursor.visible = true;
+#else
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+#endif
             EventSystem.current.SetSelectedGameObject(null);
 
             m_SubmitAction = InputSystem.actions.FindAction("UI/Submit");

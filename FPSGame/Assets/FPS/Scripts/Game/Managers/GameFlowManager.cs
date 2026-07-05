@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
+#if UNITY_IOS && !UNITY_EDITOR
+using UnityEngine.InputSystem.iOS.Extensions;
+#endif
 
 namespace Unity.FPS.Game
 {
@@ -68,8 +71,13 @@ namespace Unity.FPS.Game
         void EndGame(bool win)
         {
             // unlocks the cursor before leaving the scene, to be able to click buttons
+#if UNITY_IOS && !UNITY_EDITOR
+            iOSCursor.lockState = CursorLockMode.None;
+            iOSCursor.visible = true;
+#else
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+#endif
 
             // Remember that we need to load the appropriate end scene after a delay
             GameIsEnding = true;

@@ -1,6 +1,9 @@
 ﻿using Unity.FPS.Game;
 using UnityEngine;
 using UnityEngine.InputSystem;
+#if UNITY_IOS && !UNITY_EDITOR
+using UnityEngine.InputSystem.iOS.Extensions;
+#endif
 
 namespace Unity.FPS.Gameplay
 {
@@ -43,8 +46,13 @@ namespace Unity.FPS.Gameplay
             m_GameFlowManager = FindFirstObjectByType<GameFlowManager>();
             DebugUtility.HandleErrorIfNullFindObject<GameFlowManager, PlayerInputHandler>(m_GameFlowManager, this);
 
+#if UNITY_IOS && !UNITY_EDITOR
+            iOSCursor.lockState = CursorLockMode.Locked;
+            iOSCursor.visible = false;
+#else
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+#endif
 
             m_MoveAction = InputSystem.actions.FindAction("Player/Move");
             m_LookAction = InputSystem.actions.FindAction("Player/Look");
@@ -74,7 +82,11 @@ namespace Unity.FPS.Gameplay
 
         public bool CanProcessInput()
         {
+#if UNITY_IOS && !UNITY_EDITOR
+            return iOSCursor.lockState == CursorLockMode.Locked && !m_GameFlowManager.GameIsEnding;
+#else
             return Cursor.lockState == CursorLockMode.Locked && !m_GameFlowManager.GameIsEnding;
+#endif
         }
 
         public Vector3 GetMoveInput()

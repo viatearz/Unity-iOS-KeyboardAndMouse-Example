@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+#if UNITY_IOS && !UNITY_EDITOR
+using UnityEngine.InputSystem.iOS.Extensions;
+#endif
 
 namespace Unity.FPS.UI
 {
@@ -81,14 +84,24 @@ namespace Unity.FPS.UI
             // Lock cursor when clicking outside of menu
             if (!MenuRoot.activeSelf && Mouse.current.leftButton.wasPressedThisFrame)
             {
+#if UNITY_IOS && !UNITY_EDITOR
+                iOSCursor.lockState = CursorLockMode.Locked;
+                iOSCursor.visible = false;
+#else
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
+#endif
             }
 
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
+#if UNITY_IOS && !UNITY_EDITOR
+                iOSCursor.lockState = CursorLockMode.None;
+                iOSCursor.visible = true;
+#else
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
+#endif
             }
 
             if (m_MenuAction.WasPressedThisFrame()
@@ -125,8 +138,13 @@ namespace Unity.FPS.UI
 
             if (MenuRoot.activeSelf)
             {
+#if UNITY_IOS && !UNITY_EDITOR
+                iOSCursor.lockState = CursorLockMode.None;
+                iOSCursor.visible = true;
+#else
                 Cursor.lockState = CursorLockMode.None;
                 Cursor.visible = true;
+#endif
                 Time.timeScale = 0f;
                 AudioUtility.SetMasterVolume(VolumeWhenMenuOpen);
 
@@ -134,8 +152,13 @@ namespace Unity.FPS.UI
             }
             else
             {
+#if UNITY_IOS && !UNITY_EDITOR
+                iOSCursor.lockState = CursorLockMode.Locked;
+                iOSCursor.visible = false;
+#else
                 Cursor.lockState = CursorLockMode.Locked;
                 Cursor.visible = false;
+#endif
                 Time.timeScale = 1f;
                 AudioUtility.SetMasterVolume(1);
             }
