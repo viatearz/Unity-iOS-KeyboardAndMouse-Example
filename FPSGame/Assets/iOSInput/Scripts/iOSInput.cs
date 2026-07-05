@@ -13,6 +13,7 @@ namespace UnityEngine.InputSystem.iOS.Extensions
 
 #if UNITY_IOS && !UNITY_EDITOR
             iOSKeyboard.Initialize();
+            iOSMouse.Initialize();
 #endif
         }
 
